@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 
-export default function useCategories() {
+function useCategories() {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    axios.get("https://fakestoreapi.com/products/categories")
-      .then(res => setCategories(res.data))
-      .catch(err => console.error(err));
+    fetch("https://fakestoreapi.com/products/categories")
+      .then((res) => res.json())
+      .then((data) => setCategories(data));
   }, []);
 
   return categories;
 };
+
+export default useCategories;

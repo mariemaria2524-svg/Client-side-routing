@@ -1,18 +1,15 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 
-export default function useProducts() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+function useProducts() {
+  const [products, setProducts] = useState(null);
 
   useEffect(() => {
-    axios.get("https://fakestoreapi.com/products")
-      .then(res => {
-        setProducts(res.data);
-        setLoading(false);
-      })
-      .catch(err => console.error(err));
+    fetch("https://fakestoreapi.com/products")
+      .then((res) => res.json())
+      .then((data) => setProducts(data));
   }, []);
 
-  return { products, loading };
+  return products;
 };
+
+export default useProducts;

@@ -1,10 +1,27 @@
-function Filter({ setSort }) {
+import useCategories from "../hooks/useCategories";
+
+function Filter({ selectedCategory, setSelectedCategory }) {
+  const categories = useCategories();
+
   return (
-    <select onChange={(e) => setSort(e.target.value)}>
-      <option value="">No sort</option>
-      <option value="low">Price: Low → High</option>
-      <option value="high">Price: High → Low</option>
-    </select>
+    <div className="filter">
+      <button
+        onClick={() => setSelectedCategory("all")}
+        className={selectedCategory === "all" ? "active" : ""}
+      >
+        All
+      </button>
+
+      {categories.map((cat) => (
+        <button
+          key={cat}
+          onClick={() => setSelectedCategory(cat)}
+          className={selectedCategory === cat ? "active" : ""}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
   )
 };
 
